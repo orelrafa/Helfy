@@ -1,0 +1,433 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande',
+    'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  background: #e7e7e7;
+  min-height: 100vh;
+}
+
+/* Header styling and sidebar */
+nav {
+  background-color: #ffffff;
+  box-shadow: 3px 3px 5px rgb(0, 0, 0, 0.1);
+}
+
+nav ul {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+nav li {
+  height: 50px;
+}
+
+nav a {
+  height: 100%;
+  padding: 0 30px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  color: black;
+}
+
+nav a:hover {
+  background-color: #f0f0f0;
+}
+
+nav li:first-child {
+  margin-right: auto;
+}
+
+nav li button {
+  border: none;
+  background: none;
+  padding: 5px 5px;
+  cursor: pointer;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 250px;
+  z-index: 999;
+  background-color: #ffffff;
+  box-shadow: -10px 0 10px rgba(0, 0, 0, 0.1);
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.sidebar li:first-child button {
+  width: min-content;
+  padding: 0.5rem;
+  background-color: #fff;
+  border: none;
+}
+
+.sidebar li {
+  width: 100%;
+}
+
+.sidebar a {
+  color: #009985;
+  width: 100%;
+}
+
+.sidebar a:active {
+  background-color: #009985;
+  color: #ffffff;
+}
+
+.sidebar.hidden {
+  display: none;
+}
+
+.sidebar.visible {
+  display: flex;
+}
+
+/* create-product styling */
+.grid-container {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-width: 32rem;
+  margin: 3rem auto;
+}
+
+.grid-container p {
+  font-size: larger;
+  text-align: center;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 32rem;
+  padding-top: 1rem;
+}
+
+.ingredient-button {
+  padding: 1rem 0.625rem;
+  font-size: 1rem;
+  border: 0.125rem solid #d5d5d5;
+  border-radius: 0.3125rem;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  flex: 1 1 calc(33.333% - 1.875rem);
+  max-width: 9.375rem;
+  box-sizing: border-box;
+}
+
+.ingredient-button.toggled {
+  background-color: #007f66;
+  border-color: #007f66;
+  color: #f0f0f0;
+}
+
+.ingredient-button:hover {
+  border-color: #007f66;
+}
+
+form {
+  padding: 0 1rem;
+}
+
+.name-input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 1.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.3125rem;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.name-input:focus {
+  border-color: #099985;
+}
+
+/* Styling for Submit Button */
+.submit-button {
+  width: 100%;
+  background-color: #009985;
+  color: #f0f0f0;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 0.3125rem;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.submit-button:hover {
+  background-color: #007f66;
+  color: #ffffff;
+}
+
+@media (max-width: 48rem) {
+  .ingredient-button {
+    flex: 1 1 calc(50% - 1.875rem); /* 2 columns on medium screens */
+  }
+}
+
+@media (max-width: 30rem) {
+  .ingredient-button {
+    flex: 1 1 calc(100% - 1.875rem); /* 1 column on very small screens */
+  }
+}
+
+/* ProductsPage.css */
+.products-page {
+  display: flex;
+  flex-direction: column;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.search-bar {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.search-bar input {
+  padding: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid #ccc;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  text-align: center;
+  border: 2px solid #009985;
+  transition: all 0.3s ease;
+  color: #009985;
+}
+
+.product-card p {
+  text-align: start;
+  padding-bottom: 1rem;
+}
+
+.product-card.out-of-stock {
+  border-color: red;
+}
+
+.product-card h3 {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.product-title-tooltip {
+  display: flex;
+  align-items: start;
+  gap: 0.25rem;
+  padding-bottom: 1rem;
+}
+
+.product-card.out-of-stock {
+  color: red;
+}
+
+.stock-toggle-btn {
+  padding: 0.5rem 1rem;
+  background-color: #009985;
+  color: #fff;
+  width: 100%;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.stock-toggle-btn.out-of-stock-btn {
+  background-color: #dc3545;
+}
+
+.stock-toggle-btn:hover {
+  background-color: #007f66;
+}
+
+.stock-toggle-btn.out-of-stock-btn:hover {
+  background-color: #c82333;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.pagination button {
+  padding: 0.5rem 1rem;
+  margin: 0 1rem;
+  min-width: 7rem;
+  background-color: #009985;
+  color: #fff;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.pagination button:hover {
+  background-color: #006558;
+}
+
+.pagination button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* tooltip styling */
+.salad-icon-container {
+  position: relative;
+  display: inline-block;
+}
+
+.ingredient-tooltip {
+  visibility: hidden;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  width: max-content;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.salad-icon-container:hover .ingredient-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.ingredient-tooltip ul {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.ingredient-tooltip li {
+  margin: 0.5rem 0;
+}
+
+/* Trivia styling */
+.trivia-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #e7e7e7;
+  /* padding: 20px; */
+}
+
+.trivia-card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+.question-container {
+  margin-bottom: 20px;
+}
+
+.options-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.option-item {
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #f9f9f9;
+  transition: background-color 0.3s;
+}
+
+.option-item:hover {
+  background-color: #009985;
+  color: #fff;
+}
+
+.progress-container {
+  margin: 20px 0;
+}
+
+.progress-container p {
+  margin: 20px 0;
+}
+
+.progress-bar {
+  height: 10px;
+  background-color: #009985;
+  border-radius: 5px;
+  transition: width 0.5s ease;
+}
+
+.trivia-card h1 {
+  color: #333;
+}
+
+.trivia-card p {
+  color: #555;
+}
+
+.trivia-try-again button {
+  background-color: #009688;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.tivia-try-again button:hover {
+  background-color: #00796b;
+}
